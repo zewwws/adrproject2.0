@@ -1,0 +1,10 @@
+/* Change the background color of the login form header */
+.branding {
+    background-color: red;
+}
+
+/* Optionally, change the text color of the login form header */
+.branding h1 a {
+    color: #fff;
+    /* Change to your desired text color */
+}

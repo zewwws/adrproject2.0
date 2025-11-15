@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load custom_tags%}
+{% load static%}
+
+
+{% block header%}{% header %}{% endblock %}
+
+
+{% block content%}
+<style>
+    body {
+        background-color: rgba(186, 185, 189, 0.269);
+    }
+</style>
+
+
+<div class="detail_content detail_content_notitle">
+    <div class="detail_title">
+        <h2> {{ sede.title }} </h2>
+    </div>
+    <br><br>
+
+    <div class="flex_container">
+        <img src="{{ sede.image.url }}" alt="Sede Image" width="300">
+        <div>
+            <p> {{ sede.address|safe }} </p>
+            <p>Tel. {{ sede.tel|safe }}</p>
+        </div>
+    </div>
+
+    </dir>
+    {% endblock %}
+
+
+    {% block footer%}{% include 'includes/footer.html' %}{% endblock %}

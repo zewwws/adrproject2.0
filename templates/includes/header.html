@@ -1,0 +1,41 @@
+{% load static %}
+
+
+
+<div class="header-container">
+
+    <div class="logo-container">
+        <a href="{% url 'home' %}" label="logo">
+            <img src="{% static 'imgs/logo.png' %}" alt="Logo" class="logo" label="logo">
+        </a>
+        <span class="registered-trademark">&reg;</span>
+    </div>
+
+    <div class="header-text">
+        <p><strong>Alternative Dispute Resolution Company</strong></h1>
+        <p id="changing-tagline">Organismo di mediazione n. 921 (Reg.O.M. Ministero della Giustizia)</p>
+    </div>
+
+    <div class="burger-menu" id="burger-menu">
+        <img src=" {% static 'imgs/icons/burger-menu.svg' %}" alt="Menu Icon">
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+<!-- SIDE-NAVIGATION-->
+
+<div class="side-navigation" id="side-navigation">
+    <div class="close-icon" id="close-icon">&times;</div>
+    <!--navigation items -->
+    {% for servizio in servizi %}
+    <a href="{% url 'servizio-detail' slug=servizio.slug %}">{{servizio.title}}</a>
+    {% endfor %}
+</div>

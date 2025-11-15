@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+{% load custom_tags%}
+{% load static%}
+
+
+{% block header%}{% header %}{% endblock %}
+
+
+{% block content%}
+
+<style>
+    body {
+        background-color: rgba(186, 185, 189, 0.269);
+    }
+</style>
+
+
+<div class="detail_content detail_content_notitle ">
+    <h2>Cerca professionista ADR:</h2>
+
+    <br>
+
+    <div class="input">
+
+        <form method="get" action="{% url 'professionisti_list_page' %}">
+            {% csrf_token %}
+
+            <div class="flex_container_professionisti">
+
+                <div class="field_label_small">
+                    <p>per sede:</p>
+                    <p>{{ filter_form.sede }}</p>
+                </div>
+
+                <div class="field_label_small">
+                    <p>per nome:</p>
+                    <p>{{ filter_form.search }}</p>
+                </div>
+
+                <div class="field_label_small">
+                    <p>per materia: </p>
+                    <p>{{ filter_form.materia }}</p>
+                </div>
+
+
+                <div class="field_label_small">
+                    <p>per funzione: </p>
+                    {{ filter_form.presso_adr }}
+                </div>
+
+            </div>
+
+            <div class="">
+                <button type="submit">Filtra</button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+
+    <div class="professionisti">
+
+
+
+
+
+        {% for professionista in professionisti_list %}
+
+        <a href="{% url 'professionista_detail_page' slug=professionista.slug %}">
+
+
+            <div class=" cardprofessionista">
+                <div class="image-wrapper-professionista">
+                    <img src="{{ professionista.image.url }}"
+                        alt="{{ professionista.first_name }} {{ professionista.last_name }}">
+                </div>
+                <div class="cardprofessionista-content">
+                    <h2>{{ professionista.first_name }} {{ professionista.last_name }}</h2>
+                    <p>{{ professionista.presso_adr }}</p>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+
+
+
+
+
+
+
+
+
+        <!-- Add pagination links if needed -->
+        <div class="pagination">
+            {% for page in professionisti_list.paginator.page_range %}
+            <span class="{% if professionisti_list.number == page %}current{% else %}pagination{% endif %}">
+                <a href="?page={{ page }}">{{ page }}</a>
+            </span>
+            {% endfor %}
+        </div>
+
+
+
+
+
+
+    </div>
+
+
+
+
+
+
+    {% endblock %}
+
+
+
+    {% block footer%}{% include 'includes/footer.html' %}{% endblock %}
+
+
+
+
+
+
+
+
+
+    <h1>Professionisti List</h1>
+
+    <ul>
+        {% for professionista in professionisti_list %}
+        <li>{{ professionista }}</li>
+        {% endfor %}
+    </ul>

@@ -1,0 +1,18 @@
+{% load static %}
+{% load custom_tags %}
+
+<div class="carousel">
+    <div class="carousel__container">
+        {% for servizio in servizi %}
+        <a class="carousel-item" href="{% url 'servizio-detail' slug=servizio.slug %}">
+            <!-- <div class="carousel-item__details"> -->
+            <h5 class="carousel-item__details--title">
+                {{servizio.title}}
+            </h5>
+            <p class="carousel-item__details--subtitle">Vai al servizio</p>
+        </a>
+        {% endfor %}
+
+    </div>
+
+</div>

@@ -1,0 +1,126 @@
+/* ==========================
+   Carousel Container
+========================== */
+.carousel {
+    width: 100%;
+    margin: 150px 0 50px; /* shorthand for top, sides, bottom */
+    background-color: #fff;
+    padding: 20px 0;
+    overflow-x: auto; /* horizontal scroll if needed */
+    overflow-y: hidden;
+}
+
+/* Inner container holding carousel items */
+.carousel__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 equal columns on desktop */
+    gap: 10px;
+    padding: 0 20px;
+}
+
+/* ==========================
+   Individual Carousel Item
+========================== */
+.carousel-item {
+    min-height: 250px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: #504770;
+    color: #c5c3c3;
+    text-align: center;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    font-family: system-ui, 'Open Sans', sans-serif;
+
+    overflow: hidden; /* clip anything that is too big */
+    word-wrap: break-word;
+    white-space: normal;
+}
+
+/* Titles & Subtitles */
+.carousel-item__details--title {
+    font-size: 1.8em;
+    color: #a3a7c7;
+    margin: 0;
+    text-decoration: none;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.carousel-item__details--subtitle {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 300;
+    opacity: 0.9;
+    margin: 5px 0 0;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.carousel-item,
+.carousel-item a,
+.carousel-item a h5,
+.carousel-item a p {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+/* ==========================
+   Responsive - Mobile
+========================== */
+@media (max-width: 768px) { /* mobile/tablet breakpoint */
+    .carousel__container {
+        grid-template-columns: 1fr; /* 1 item per row */
+    }
+
+    .carousel-item {
+        min-width: auto; /* reset min-width */
+        min-height: 75px; /* half of original 250px */
+        height: 75px;    /* optional, enforce exact height */
+    }
+
+    .carousel-item__details--title {
+        font-size: 1.5em; /* smaller font on mobile */
+    }
+
+    .carousel-item__details--subtitle {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================
+   Hover Effects on items only
+========================== */
+
+/* Default state */
+.carousel-item {
+    background-color: #504770;
+    color: #c5c3c3;
+    transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease;
+    z-index: 1;
+}
+
+/* Hover effect only on item */
+.carousel-item:hover {
+    transform: scale(1.16);
+    color: #C0C0C0;
+    z-index: 10;
+}
+
+/* Dim siblings of hovered item */
+.carousel-item:hover ~ .carousel-item,
+.carousel-item:hover + .carousel-item,
+.carousel-item:hover ~ .carousel-item {
+    opacity: 0.5;
+}
+
+/* Ensure title stays visible on hovered item */
+.carousel-item:hover .carousel-item__details--title {
+    color: #C0C0C0;
+}
+

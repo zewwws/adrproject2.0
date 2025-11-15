@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load custom_tags%}
+{% load static%}
+
+
+
+
+<!-- HEADER-->
+{% block header%}{% header %}{% endblock %}
+
+
+<!--MAIN CONTENT-->
+{% block content%}
+
+<style>
+    body {
+        background-color: rgba(186, 185, 189, 0.269);
+    }
+</style>
+
+
+
+<div class="detail_title detail_title_out">
+    <h1> {{ servizio.title }} </h1>
+</div>
+
+
+<div class="tabs">
+    {% for page in pages %}
+    <div class="tab" data-tab="{{ page.id }}" onclick="showTab('{{ page.id }}')">{{ page.label }}</div>
+    {% endfor %}
+</div>
+
+<div class="tab-contents">
+    {% for page in pages %}
+    <div class="tab-content" id="content-{{ page.id }}">
+        <div class="detail_content">
+            <p> {{ page.contenuto|safe }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+
+{% endblock %}
+
+
+<!--FOOTER ->
+
+{% block footer%}{% include 'includes/footer.html' %}{% endblock %}

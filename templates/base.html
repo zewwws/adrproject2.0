@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADR COMPANY</title>
+    <link rel="shortcut icon" type="image/svg+xml" href="{% static 'imgs/favicon.svg' %}">
+    <link rel="stylesheet" href="{% static 'css/includes/header.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/snowflakes.css' %}">
+    <link rel="stylesheet" href="{% static 'css/includes/carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'css/includes/sedi.css' %}">
+    <!-- <link rel="stylesheet" href="{% static 'css/includes/carousel-prof.css' %}"> -->
+
+
+    <!-- <link rel="stylesheet" href="{% static 'css/includes/calculator.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/includes/footer.css' %}">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,600,400italic,600italic,700,700italic,800,800italic" rel="stylesheet" type="text/css">
+
+</head>
+
+<body>
+    <!-- Snowflake Switch button -->
+    <div class="switch-container">
+        <input type="checkbox" id="snowfall-switch" checked>
+        <label class="switch" for="snowfall-switch">
+            <span class="label-text">Neve</span>
+            <span class="label-text"></span>
+        </label>
+    </div>
+
+    <!-- Snowflake container -->
+    <div class="snowflakes" aria-hidden="true">
+        <!-- Snowflake elements -->
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+    </div>
+
+
+
+    <!-- BODY CONTENT -->
+    {% block extrastyle %} {% endblock %}
+
+    <header>
+        {% block header%}{% endblock %}
+    </header>
+
+
+    <main>
+        {% block carousel%} {% endblock %}
+        {% block content%} {% endblock %}
+        {% block sedi%}{% endblock %}
+        <!-- {% block carousel-prof%} {% endblock %} -->
+    </main>
+
+
+
+    <footer>
+        {% block footer%}{% endblock %}
+    </footer>
+
+    <!-- JS SCRIPT FILES-->
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/servizio_detail.js' %}"></script>
+
+</body>
+
+</html>
