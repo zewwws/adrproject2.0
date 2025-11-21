@@ -1,0 +1,129 @@
+.header-container {
+    padding: 15px 15px 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 11;
+}
+
+
+
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+    gap: 5px; /* space between logo and trademark */
+}
+
+.logo {
+    height: auto;
+    width: clamp(90px, 8vw, 1000px);
+}
+
+.registered-trademark {
+    font-size: clamp(0.6em, 0.8vw, 0.7em); /* slightly smaller max size */
+    margin-left: 5px;
+    align-self: flex-start;
+}
+
+
+.header-text {
+    width: 60%;
+    text-align: start;
+    height: 100%;
+    padding-top: 3px;
+    font-size: clamp(1vw, 1.5vw, 2vw);/* font scales with viewport width */
+}
+
+
+#changing-tagline span {
+    transition: opacity 5s ease;
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 99998;
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 99998;
+}
+
+.side-menu {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  max-width: 90%;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(0,0,0,0.12);
+  transform: translateX(110%);
+  transition: transform 0.3s cubic-bezier(.2,.9,.2,1);
+  z-index: 100000 !important;
+  padding: 28px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+.side-menu.open ~ .switch-container {
+    z-index: 1; /* under menu (menu z-index: 99999) */
+}
+
+
+
+.menu-close {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  align-self: flex-end;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 6px;
+}
+
+.side-menu li + li {
+  margin-top: 16px;
+}
+
+.side-menu a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* burger button basic style */
+.burger-menu {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+.burger-menu img { display:block; width:32px; height:32px; }
+
+
+@media (max-width: 640px) {
+    .side-navigation {
+        width: 100%;
+    }
+
+}

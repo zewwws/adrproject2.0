@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load custom_tags%}
+{% load static%}
+
+{% block header%}{% header %}{% endblock %}
+
+{% block content%}
+
+<style>
+    body { background-color: rgba(186, 185, 189, 0.269) }
+</style>
+
+<div class="detail_content detail_content_notitle">
+
+    <div class="detail_title">
+        <h1> {{ footer_page.title }} </h1>
+    </div>
+
+    <br><br>
+
+    <div class="">
+        {{ footer_page.content|safe }}
+    </div>
+
+    </dir>
+{% endblock %}
+
+{% block footer%}{% include 'includes/footer.html' %}{% endblock %}

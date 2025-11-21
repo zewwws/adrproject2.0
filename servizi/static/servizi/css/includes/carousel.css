@@ -1,0 +1,164 @@
+/* ==========================
+   Carousel Container
+========================== */
+.carousel {
+    width: 66%;
+    margin: 0 auto;
+    padding: 20px 0;
+    overflow-x: auto;
+    overflow-y: visible;
+    min-height: 100vh; /* ensures items are visible */
+}
+
+/* Inner container holding carousel items */
+.carousel__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 20px;
+}
+
+/* Extra card spans two rows */
+.carousel__container .extra-card {
+    grid-row: span 2;
+    background-color: rgba(128, 0, 255, 0.1); /* example bg with transparency */
+}
+
+/* ==========================
+   Carousel Item as Card
+========================== */
+.carousel-item.servizi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04),
+                0 4px 12px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+    text-decoration: none !important;
+    color: inherit;
+}
+
+/* Hover lift */
+.carousel-item.servizi-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08),
+                0 12px 20px rgba(0,0,0,0.10);
+}
+
+/* Title */
+.servizi-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 12px 0 6px;
+    color: #222;
+}
+
+/* Subtitle */
+.servizi-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    color: #555;
+}
+
+.carousel-item.servizi-card.extra-card {
+    background: linear-gradient(
+        to top right,
+        rgba(120, 109, 163, 1) 0%,        /* fully opaque bottom-left */
+        rgba(120, 109, 163, 0.7) 50%,    /* brighter mid-point */
+        rgba(120, 109, 163, 0.5) 100%    /* semi-transparent top-right */
+    ) !important;
+}
+
+/* Extra card image box */
+.carousel-item.servizi-card.extra-card .sede-image-box {
+     background-color: rgba(255,255, 255, 0) !important; /* slightly different violet for image box */
+}
+
+.extra-card .extra-title {
+    color: white; /* title color */
+}
+
+.extra-card .extra-subtitle {
+    color: white; /* subtitle color */
+}
+
+/* Extra card styling */
+.extra-card {
+    grid-row: span 2;
+    position: relative; /* needed for absolute positioning of arrow */
+    background-color: rgba(128, 0, 255, 0.1); /* semi-transparent background */
+    background: linear-gradient(
+        to top right, 
+        rgba(128, 0, 255, 1) 0%,   /* fully opaque bottom-left */
+        rgba(128, 0, 255, 0.7) 100% /* semi-transparent top-right */
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 20px;
+}
+
+
+
+/* Arrow at bottom-right */
+.extra-card::after {
+    content: '→'; /* Unicode arrow, you can replace with an image if you want */
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 60px;
+    color: white; /* same hue as card or choose contrasting */
+    transition: transform 0.3s ease;
+}
+
+/* Optional hover effect for arrow */
+.extra-card:hover::after {
+    transform: translateX(5px); /* arrow moves slightly on hover */
+}
+
+
+/* Image container */
+.sede-image-box {
+    width: 100%;
+    max-width: 260px;
+    height: 160px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+/* Image styling */
+.sede-image-box img {
+    width: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .carousel__container {
+        grid-template-columns: 1fr;
+    }
+    .carousel-item.servizi-card {
+        min-height: 150px;
+    }
+    .servizi-title {
+        font-size: 18px;
+    }
+    .servizi-subtitle {
+        font-size: 14px;
+    }
+}

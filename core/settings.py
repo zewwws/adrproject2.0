@@ -33,11 +33,37 @@ INSTALLED_APPS = [
     'django_ckeditor_5',
     'adminsortable2',
     'servizi',
-    'contatti',
-    'modulistica',
     'crispy_forms',
+    'sedi',
   
 ]
+
+CKEDITOR_5_CONFIGS = {
+    "inline": {
+        "toolbar": ["bold", "italic", "link"],
+        "height": 200,
+    },
+    "classic": {
+        "toolbar": [
+            "heading",
+            "|",
+            "bold",
+            "italic",
+            "link",
+            "bulletedList",
+            "numberedList",
+            "blockQuote",
+            "undo",
+            "redo",
+        ],
+        "height": 300,
+        "width": "100%",
+    },
+}
+
+# Optional CKEditor upload settings
+CKEDITOR_5_FILE_UPLOAD_PATH = "uploads/"
+CKEDITOR_5_IMAGE_BACKEND = "pillow"
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -65,8 +91,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'servizi.context_processors.footer_pages',
-                'servizi.context_processors.sede',
-                'servizi.context_processors.professionista',
+                
             ],
         },
     },
@@ -80,8 +105,12 @@ WSGI_APPLICATION = 'core.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'db_adrcompany_main',      # the DB you created
+        'USER': 'adr_main',        # your PG user
+        'PASSWORD': 'abysswalker91',# the password you set
+        'HOST': 'localhost',       # because PostgreSQL is on your PC
+        'PORT': '5433',            # your custom port
     }
 }
 
@@ -114,41 +143,24 @@ USE_I18N = True
 
 USE_TZ = True
 
+STATIC_URL = '/static/'
 
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.0/howto/static-files/
+# Optional: additional static folders outside apps
+STATICFILES_DIRS = [
+    BASE_DIR / "static",  # your global project-level static folder
+]
 
+# REQUIRED for collectstatic
+STATIC_ROOT = BASE_DIR / "staticfiles"  # folder where all static files are collected
 
-
-
-import os
-
-# STATICFILES_DIRS = [
-#     # BASE_DIR / "static",
-#     os.path.join(BASE_DIR, 'static'),
-
-#     ]
-
-# STATIC_ROOT = os.path.join(BASE_DIR, 'static')
-STATIC_URL = "static/"
-STATICFILES_DIRS = ["static"] 
-
-
-
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+# Media files (uploads)
 MEDIA_URL = '/media/'
-
-
-
-
+MEDIA_ROOT = BASE_DIR / "media"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-
-
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'    
 
 CKEDITOR_UPLOAD_PATH = "uploads/"
 CKEDITOR_ALLOW_NONIMAGE_FILES = True

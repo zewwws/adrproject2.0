@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+
+{% block extrastyle %}
+  <link rel="stylesheet" href="{% static 'sedi/css/sedi.css' %}">
+{% endblock %}
+
+{% block header %}
+    {% header %}
+{% endblock %}
+
+{% block content %}
+
+<ul class="sedi-list">
+    {% for sede in sedi %}
+        <li class="sedi-card">
+
+            <div class="sede-title">{{ sede.name }}</div>
+            <div class="sede-short">{{ sede.short_name }}</div>
+
+            <div class="sede-address">{{ sede.address }}</div>
+            <div class="sede-tel">Tel: {{ sede.tel }}</div>
+
+            {% if sede.image %}
+                <div class="sede-image-box">
+                    <img src="{{ sede.image.url }}" alt="{{ sede.name }}">
+                </div>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>No Sedi found.</li>
+    {% endfor %}
+</ul>
+
+  {% block extrascript %}
+    <script src="{% static 'sedi/js/sedi.js' %}"></script>
+  {% endblock %}
+{% endblock %}
+
+
+{% block footer %}
+    {% include 'includes/footer.html' %}
+{% endblock %}

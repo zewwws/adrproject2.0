@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADR COMPANY</title>
+    {% block extrastyle %}{% endblock %}
+
+    <link rel="shortcut icon" type="image/svg+xml" href="{% static '/servizi/icons/favicon.svg' %}">
+
+    <link rel="stylesheet" href="{% static '/servizi/css/includes/header.css' %}">
+    <link rel="stylesheet" href="{% static '/servizi/css/base.css' %}">
+    <link rel="stylesheet" href="{% static '/servizi/css/snowflakes.css' %}">
+    <link rel="stylesheet" href="{% static '/servizi/css/includes/carousel.css' %}">
+    <link rel="stylesheet" href="{% static '/servizi/css/includes/footer.css' %}">
+
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,600,400italic,600italic,700,700italic,800,800italic" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+    
+    <!-- Snowflake Switch button -->
+    <div class="switch-container">
+        <input type="checkbox" id="snowfall-switch" checked>
+        <label class="switch" for="snowfall-switch">
+            <span class="label-text">Neve</span>
+            <span class="label-text"></span>
+        </label>
+    </div>
+
+    <!-- Snowflake container -->
+    <div class="snowflakes" aria-hidden="true">
+        <!-- Snowflake elements -->
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+        <div class="snowflake">
+            <div class="inner">❅</div>
+        </div>
+    </div>
+
+
+    <header>
+        {% block header %}{% endblock %}
+    </header>
+
+    <!-- ADD THIS BLOCK -->
+    <main>
+        <div class="bg">
+        {% block content %}
+        {% endblock %}
+        </div>
+    </main>
+    <!-- END MAIN -->
+
+    <footer>
+        {% block footer %}{% endblock %}
+    </footer>
+
+    {% block extrascript %}
+    <script src="{% static 'servizi/js/script.js' %}"></script>
+    <script src="{% static 'servizi/js/servizio_detail.js' %}"></script>
+    {% endblock %}
+
+</body>
+
+</html>

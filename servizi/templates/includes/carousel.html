@@ -1,0 +1,31 @@
+{% load static %}
+{% load custom_tags %}
+
+<div class="carousel">
+<div class="carousel__container">
+    {% for servizio in servizi %}
+        <a class="carousel-item servizi-card" href="{% url 'servizio-detail' slug=servizio.slug %}">
+            {% if servizio.image_servizi %}
+            <div class="sede-image-box">
+                <img src="{{ servizio.image_servizi.url }}" alt="{{ servizio.title }}">
+            </div>
+            {% endif %}
+            <h5 class="carousel-item__details--title servizi-title">{{ servizio.title }}</h5>
+            <h5 class="carousel-item__details--subtitle servizi-subtitle">{{ servizio.subtitle }}</h5>
+        </a>
+
+        {% comment %} Insert extra card after 2nd item only {% endcomment %}
+        {% if forloop.counter == 2 %}
+        <a class="carousel-item servizi-card extra-card" href="https://adrcloud.it" target="_blank">
+            <div class="sede-image-box">
+                <img src="/media/servizi_images/adrcloud.png" alt="ADR Cloud Icon">
+            </div>
+            <h5 class="carousel-item__details--title servizi-title extra-title">Extra Card Title</h5>
+            <h5 class="carousel-item__details--subtitle servizi-subtitle extra-subtitle">Piattaforma digitale per lo gestione delle controversie</h5>
+        </a>
+        {% endif %}
+    {% endfor %}
+</div>
+
+
+</div>

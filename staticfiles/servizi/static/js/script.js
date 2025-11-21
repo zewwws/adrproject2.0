@@ -1,0 +1,114 @@
+
+
+// running-text.js
+document.addEventListener('DOMContentLoaded', function () {
+    // Snowflake Script 
+    const snowfallSwitch = document.getElementById("snowfall-switch");
+    const snowflakes = document.querySelectorAll(".snowflake");
+
+    function toggleSnowfall() {
+        const displayValue = snowfallSwitch.checked ? "block" : "none";
+
+        snowflakes.forEach((snowflake) => {
+            snowflake.style.display = displayValue;
+        });
+    }
+    // Initial toggle
+    toggleSnowfall();
+    snowfallSwitch.addEventListener("change", toggleSnowfall)
+
+    //2
+    const taglineElement = document.getElementById('changing-tagline');
+    const taglines = [
+        'Organismo di mediazione n. 921 (Reg.O.M. Ministero della Giustizia)',
+        'PSRD - Prestatore servizio risoluzione dispute sui nomi a dominio',
+        'Ente di formazione n. 390 (Reg.E.F. Ministero della Giustizia)',
+        // Add more taglines as needed
+    ];
+    let currentIndex = 0;
+
+
+    function changeTagline() {
+        const currentText = taglines[currentIndex];
+        const span = document.createElement('span');
+        span.textContent = currentText;
+        span.style.opacity = 0; // Start with opacity 0
+        taglineElement.innerHTML = ''; // Clear existing content
+        taglineElement.appendChild(span);
+
+        // Use requestAnimationFrame for smoother animations
+        requestAnimationFrame(() => {
+            // Trigger fade-in with opacity 1 over a longer duration
+            span.style.transition = 'opacity 2s'; // Adjust the transition duration
+            span.style.opacity = 1;
+
+            // After fading in, wait for a delay and then start fading out
+            setTimeout(() => {
+                // Trigger fade-out with opacity 0
+                span.style.opacity = 0;
+
+                // After fading out, reset the transition and recursively call changeTagline for the next tagline
+                setTimeout(() => {
+                    span.style.transition = ''; // Reset the transition
+                    currentIndex = (currentIndex + 1) % taglines.length;
+                    changeTagline();
+                }, 100); // Adjust delay before next fade-in (milliseconds)
+            }, 2000); // Adjust delay before fade-out (milliseconds)
+        });
+    }
+
+    // Start the fade-in and fade-out effect
+    changeTagline();
+});
+
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const sideNavigation = document.getElementById('side-navigation');
+    const burgerMenu = document.getElementById("burger-menu");
+    const sideMenu = document.getElementById("side-menu"); 
+    const switchContainer = document.querySelector('.switch-container');
+
+    function openMenu() {
+        sideMenu.classList.add('open');
+        switchContainer.style.zIndex = '1'; // under menu
+    }
+
+    function closeMenu() {
+        sideMenu.classList.remove('open');
+        switchContainer.style.zIndex = '99999'; // back to normal
+    }
+
+    // Toggle menu
+    burgerMenu.addEventListener('click', () => {
+        if (sideMenu.classList.contains('open')) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    });
+
+    // Close side menu when clicking outside
+    document.addEventListener("click", (event) => {
+        if (sideMenu.classList.contains("open")) {
+            if (!sideMenu.contains(event.target) && !burgerMenu.contains(event.target)) {
+                closeMenu();
+            }
+        }
+    });
+
+    // Handle responsiveness
+    window.addEventListener('resize', function () {
+        if (window.innerWidth > 768) {
+            sideNavigation.style.right = '-100%';
+            burgerMenu.style.display = 'block';
+        } else {
+            burgerMenu.style.display = 'block';
+        }
+    });
+});
+
+
+ 

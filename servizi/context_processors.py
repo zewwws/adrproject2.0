@@ -1,7 +1,6 @@
-from .models import Footer_Page, Sede, Professionista
+from .models import Footer_Page
 
 def footer_pages(request):
-    # Fetch pages for Menu 1 and Menu 2
     menu_principale_pages = Footer_Page.objects.filter(menu='Menu1')
     menu_legal_pages = Footer_Page.objects.filter(menu='Menu2')
 
@@ -12,18 +11,3 @@ def footer_pages(request):
 
 
 
-def sede(request):
-    # Fetch pages for Menu 1 and Menu 2
-    sedi= Sede.objects.all()
-  
-    return {
-        'sedi': sedi,
-    }
-
-
-def professionista(request):
-    professionisti= Professionista.objects.all()
-  
-    return {
-        'professionisti': professionisti,
-    }

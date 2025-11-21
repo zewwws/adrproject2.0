@@ -1,0 +1,175 @@
+.header-container {
+    padding: 15px 15px 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: rgba(255, 255, 255, 0.1);
+    z-index: 11;
+}
+
+.logo-container {
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+    gap: 3px; /* space between logo and trademark */
+}
+
+.logo {
+    height: auto;
+    width: 150px;
+}
+
+.registered-trademark {
+    font-size: clamp(0.6em, 0.8vw, 0.7em); /* slightly smaller max size */
+    margin-left: 5px;
+    align-self: flex-start;
+}
+
+
+.header-text {
+    width: 60%;
+    text-align: start;
+    height: 100%;
+    padding-top: 3px;
+    font-size: clamp(1vw, 1.5vw, 2vw);/* font scales with viewport width */
+}
+
+
+#changing-tagline span {
+    transition: opacity 5s ease;
+}
+
+
+
+/* ===== Overlay ===== */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 9998;
+}
+
+.menu-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ===== Side Menu ===== */
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  max-width: 90%;
+  height: 100vh;
+  background: #fff;
+  box-shadow: -8px 0 24px rgba(0,0,0,0.12);
+  transform: translateX(110%);
+  transition: transform 0.3s cubic-bezier(.2,.9,.2,1);
+  z-index: 10000;
+  padding:  150px 20px 28px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu.open {
+  transform: translateX(0);
+}
+
+/* Menu items */
+.side-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.side-menu li + li {
+  margin-top: 16px;
+}
+
+/* All menu links */
+.side-menu a {
+  text-decoration: none;
+  color: #222;
+  font-weight: 600;
+  font-size: 16px;
+  display: block;
+  width: 100%;
+}
+
+#menu_el_secondary {
+  margin-top: 50px;
+}
+/* Secondary links smaller */
+.side-menu a.secondary-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: #444;
+}
+/* Optional: move menu items 150px from top */
+.side-menu {
+  padding-top: 150px;
+}
+
+
+
+/* ===== Burger Button ===== */
+.burger-menu {
+  width: 40px;
+  height: 28px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px;
+  background: transparent;
+  border: none;
+  z-index: 10001;
+  
+  
+}
+
+
+/* Lines */
+.burger-line {
+  height: 4px;
+  width: 100%;
+  background-color: #222;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform-origin: center;
+  
+}
+
+
+/* Active state - X */
+.burger-menu.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(0);
+}
+
+.burger-menu.active span:nth-child(2) {
+  transform: rotate(-45deg) translateY(0);
+}
+
+/* Optional: hide the gap between lines while active */
+.burger-menu.active span {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform-origin: center;
+}
+
+
+
+/* ===== Mobile adjustments ===== */
+@media (max-width: 768px) {
+  .side-menu {
+    width: 250px;
+  }
+}

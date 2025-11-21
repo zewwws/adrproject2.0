@@ -1,0 +1,42 @@
+{% load static %}
+
+<div class="header-container">
+
+    <div class="logo-container">
+        <a href="{% url 'home' %}" label="logo">
+            <img src="{% static 'servizi/icons/logo.png' %}" alt="Logo" class="logo" label="logo">
+        </a>
+        <span class="registered-trademark">&reg;</span>
+    </div>
+
+
+<div class="burger-menu" id="burger-menu">
+  <span class="burger-line"></span>
+  <span class="burger-line"></span>
+</div>
+<nav id="side-menu" class="side-menu">
+    <ul>
+
+        <div id="menu_el_primary">
+            <li><a href="/servizi/mediazione/">Mediazione</a></li>
+            <li><a href="/servizi/mediazione-familiare/">Mediazione Familiare</a></li>
+            <li><a href="/servizi/consumatori/">Consumatori</a></li>
+            <li><a href="/servizi/dsa/">DSA</a></li>
+            <li><a href="/servizi/riassegnazione-domini/">Riassegnazione Domini</a></li>
+            <li><a href="/servizi/arbitrato/">Arbitrato</a></li>
+            <li><a href="/servizi/">Altro</a></li>
+        </div>
+
+        <div id="menu_el_secondary">
+            <li><a class="secondary-link" href="/sedi">Sedi</a></li>
+            <li><a class="secondary-link" href="/professionisti">Professionisti</a></li>
+            <li><a class="secondary-link" href="/chi_siamo">Chi siamo</a></li>
+            <li><a class="secondary-link" href="/collabora_con_noi">Collabora con noi</a></li>
+        </div>
+
+    </ul>
+</nav>
+
+
+</div>
+    

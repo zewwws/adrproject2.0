@@ -6,19 +6,13 @@ from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path('', include("servizi.urls")),  
-    path('modulistica/', include("modulistica.urls")),  
+    path("sedi/", include('sedi.urls')),
+    path("", include("servizi.urls")),  
+   
+
 ] 
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
-
-urlpatterns.extend(
-    [path('ckeditor/', include('ckeditor_uploader.urls')),]
-
-    
-)
-
-
-
+urlpatterns.extend( [path('ckeditor5/', include('django_ckeditor_5.urls')),] )

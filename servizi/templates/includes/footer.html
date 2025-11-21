@@ -1,0 +1,57 @@
+{% load static %}
+
+<div class="footer_container">
+
+    <!-- FOOTER MENU PRINCIPALE ROW -->
+
+    <div class="flex-container-row footer_menu_principale">
+
+        {% for page in menu_principale_pages %}
+        <a href="{% url 'footerpage-detail' slug=page.slug %}">{{ page.title }}</a>
+        {% endfor %}
+
+    </div>
+
+    <!-- FOOTER SOCIAL ROW -->
+    <div class="flex-container-row footer_social_row">
+
+        <div class="footer_social_column">
+            <h3>Social</h3>
+            <div>
+                <a href="https://www.facebook.com/adrcompany" aria-label="Facebook">
+                    <img class="social-icon" src="{% static 'servizi/icons/facebook.svg' %}" alt="Facebook">
+                </a>
+                <a href="#" aria-label="Twitter">
+                    <img class="social-icon" src="{% static 'servizi/icons/twitter.svg' %}" alt="Twitter">
+                </a>
+                <a href="#" aria-label="Youtube">
+                    <img class="social-icon" src="{% static 'servizi/icons/youtube.svg' %}" alt="Youtube">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer_social_column">
+            <h3>Metodi di pagamento</h3>
+            <div class="footer_social_column_inner">
+                <img class="payment-icon" src="{% static 'servizi/icons/visa.svg' %}" alt="Visa">
+                <img class="payment-icon" src="{% static 'servizi/icons/amex.svg' %}" alt="Amex">
+                <img class="payment-icon" src="{% static 'servizi/icons/maestro.svg' %}" alt="Maestro">
+                <img class="payment-icon" src="{% static 'servizi/icons/paypal.svg' %}" alt="Paypal">
+                <img class="payment-icon" src="{% static 'servizi/icons/mastercard.svg' %}" alt="Mastercard">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER LEGAL ROW -->
+<div class="flex-container-row footer_legal_row ">
+    <p>Copyright © 2024 - ADR Company Srl | P.Iva IT02720280805. Tutti i diritti riservati.</p>
+    <div class="legal-menu">
+        {% for page in menu_legal_pages %}
+        <a href="{% url 'footerpage-detail' slug=page.slug %}">{{ page.title }}</a>
+        <!-- Add other page information as needed -->
+        {% endfor %}
+    </div>
+</div>
+
+</div>

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+
+{% block extrastyle %}
+  <link rel="stylesheet" href="{% static '/servizi/css/home.css' %}">
+{% endblock %}
+
+{% block header %}
+    {% header %}
+{% endblock %}
+
+{% block content %}
+<div class="diagram-root">
+  <div class="diagram">
+
+    <!-- Cards from first block -->
+    <div id="box-adr" class="card card--highlight">
+      <div class="card-icon-cloud">
+          <img src="media/servizi/servizi_images/adrcloud.png" alt="Mediazione Icon">
+      </div>
+      <h3 class="card-title">ADR Cloud</h3>
+      <p class="card-sub">Piattaforma digitale per la gestione online controversie</p>
+    </div>
+
+    <div id="box-med-1" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_med.png" alt="Mediazione Icon">
+      </div>
+      <h3 class="card-title">Mediazione</h3>
+      <p class="card-sub">Composizione stragiudiziale delle controversie tra le parti</p>
+    </div>
+
+    <div id="box-med-2" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_med_f.png" alt="Mediazione Familiare Icon">
+      </div>
+      <h3 class="card-title">Mediazione Familiare</h3>
+      <p class="card-sub">Supporto qualificato nella gestione dei conflitti familiari</p>
+    </div>
+
+    <div id="box-dsa" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_dsa.png" alt="Gestione delle controversie Icon">
+      </div>
+      <h3 class="card-title">DSA</h3>
+      <p class="card-sub">Risoluzione controversie tra utenti e piattaforme online</p>
+    </div>
+
+    <div id="box-dom" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_r_dom.png" alt="Riassegnazione Domini Icon">
+      </div>
+      <h3 class="card-title">Riassegnazione Domini</h3>
+      <p class="card-sub">Procedure di risoluzo.</p>
+    </div>
+
+    <div id="box-arb" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_arb.png" alt="Arbitrato Icon">
+      </div>
+      <h3 class="card-title">Arbitrato</h3>
+      <p class="card-sub">Procedure di risoluzione</p>
+    </div>
+
+    <div id="box-cons" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_consum.png" alt="Consumatori Icon">
+      </div>
+      <h3 class="card-title">Consumatori</h3>
+      <p class="card-sub">Risoluzione controversie tra consumatori e fornitori di servizi essenziali (luce, acqua, gas...)</p>
+    </div>
+
+    <div id="box-form" class="card">
+      <div class="card-icon">
+          <img src="/media/images/img_form.png" alt="Consumatori Icon">
+      </div>
+      <h3 class="card-title">Formazione</h3>
+      <p class="card-sub">Formazione</p>
+    </div>
+
+    <!-- Cards from dynamic Django loop (optional) -->
+    {% for box in boxes %}
+    <article id="{{ box.id }}" class="card {% if box.highlight %}card--highlight{% endif %}">
+      <div class="card-icon" aria-hidden="true">
+        {% if box.id == 'box-adr' %}
+        <!-- Cloud icon -->
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 14.5C20 12.01 17.99 10 15.5 10c-.24 0-.47.02-.7.06A3.5 3.5 0 0 0 7 9 3.5 3.5 0 0 0 3.5 12.5C3.5 15.54 6.12 18 9.25 18H18c1.66 0 3-1.34 3-3s-1.34-3-3-3z" fill="#fff"/>
+        </svg>
+        {% else %}
+        <!-- Circle icon -->
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" fill="#e9e9ef"/>
+        </svg>
+        {% endif %}
+      </div>
+      <h3 class="card-title">{{ box.title }}</h3>
+      <p class="card-sub">{{ box.subtitle|linebreaksbr }}</p>
+    </article>
+    {% endfor %}
+
+    <!-- Decorative SVG lines from second block -->
+    <svg class="connections" aria-hidden="true" preserveAspectRatio="none">
+      <line id="line-1" x1="0" y1="0" x2="0" y2="0"
+            stroke="#9d95d6" stroke-width="2" stroke-linecap="round" />
+      <!-- Add more lines here if needed -->
+    </svg>
+
+  </div>
+</div>
+
+
+
+  {% block extrascript %}
+    <script src="{% static 'servizi/js/home.js' %}"></script>
+  {% endblock %}
+{% endblock %}
+
+
+{% block footer %}
+    {% include 'includes/footer.html' %}
+{% endblock %}

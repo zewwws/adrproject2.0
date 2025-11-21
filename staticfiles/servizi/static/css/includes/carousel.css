@@ -1,0 +1,125 @@
+/* ==========================
+   Carousel Container
+========================== */
+.carousel {
+    width: 66%;
+    margin: 0 auto; 
+    background-color: #ececed;
+    padding: 20px 0;
+
+    /* FIXES */
+    min-height: 100vh;     /* parent had 0 height → items hidden */
+    overflow-x: auto;
+    overflow-y: visible;   /* MUST be visible or items get cut */
+}
+
+/* Inner container holding carousel items */
+.carousel__container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 0 20px;
+}
+
+/* ==========================
+   Individual Carousel Item
+========================== */
+.carousel-item {
+    min-height: 200px;
+    width: 293px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: white;
+
+    text-decoration: none !important;
+    text-align: center;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    font-family: system-ui, 'Open Sans', sans-serif;
+
+    overflow: hidden;
+    word-wrap: break-word;
+    white-space: normal;
+
+    transition: transform 0.3s ease,
+                background-color 0.3s ease,
+                color 0.3s ease,
+                opacity 0.3s ease;
+
+    color: #222; /* FIX: visible text color */
+    z-index: 9;
+}
+
+/* Titles & Subtitles */
+.carousel-item__details--title {
+    font-size: 1.8em;
+    color: #444; /* FIX: visible */
+    margin: 0;
+    transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.carousel-item__details--subtitle {
+    color: #333; /* FIX: visible */
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.9;
+    margin: 5px 0 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Image */
+.carousel-item__image {
+    width: auto;         /* FIX: no more tiny images */
+    height: 50px;       /* visible size */
+    object-fit: contain; 
+    display: block;
+}
+
+/* Remove unwanted inheritance without hiding content */
+.carousel-item * {
+    text-decoration: none !important;
+}
+
+/* ==========================
+   Responsive - Mobile
+========================== */
+@media (max-width: 768px) {
+    .carousel__container {
+        grid-template-columns: 1fr; 
+    }
+
+    .carousel-item {
+        min-height: 150px;
+        height: auto;
+    }
+
+    .carousel-item__details--title {
+        font-size: 1.5em;
+    }
+
+    .carousel-item__details--subtitle {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================
+   Hover Effects
+========================== */
+.carousel-item:hover {
+    transform: scale(1.16);
+    z-index: 9;
+}
+
+.carousel-item:hover .carousel-item__details--title {
+    color: #111;
+}
+
+/* Dim siblings */
+.carousel-item:hover ~ .carousel-item {
+    opacity: 0.5;
+}

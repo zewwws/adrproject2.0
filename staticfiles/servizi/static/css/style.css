@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,600,400italic,600italic,700,700italic,800,800italic');
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --viola: #504770;
+
+}
+
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: white;
+    font-family: 'Open Sans', sans-serif !important;
+    color: #333;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+
+    color: #333333;
+}
+
+header {
+    width: 100%;
+    position: fixed;
+    background-color: rgb(255, 255, 255);
+    z-index: 10;
+    margin: 0 auto;
+}
+
+
+main {
+    flex: 1;
+    width: 100%;
+    margin: 0 auto;
+    margin-top: 150px; /* height of fixed header */
+}
+
+footer {
+    width: 100%;
+    margin-top: 100px;
+    background-color: rgba(186, 185, 189, 0.537);
+    margin: 0 auto;
+}
+
+/* DETAIL PAGE */
+
+
+.detail_title_out {
+    margin-top: 100px;
+    padding: 30px 75px;
+}
+
+.detail_title {
+    padding: 30px 75px;
+}
+
+
+.detail_title h1 {
+    font-weight: 400;
+    font-size: 3rem;
+}
+
+.detail_title h2 {
+    font-weight: 400;
+    font-size: 2rem;
+}
+
+.detail_content {
+    min-height: 100vh;
+    width: 80%;
+    background-color: white;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-left: 50px;
+    padding-right: 40px;
+    padding-bottom: 40px;
+    margin-bottom: 80px;
+    border-collapse: collapse;
+}
+
+.detail_content_notitle {
+    margin-top: 150px;
+}
+
+.detail_content p {
+    line-height: 1.7rem;
+    font-size: 1.2rem;
+
+}
+
+.flex_container {
+    display: flex;
+    gap: 20px;
+}
+
+
+/* SERVIZIO_DETAIL TAB MENU */
+
+.tabs {
+    display: flex;
+    position: relative;
+    justify-content: center;
+}
+
+.tab {
+    width: clamp(60px, 10vw, 800px); /* min width 60px, preferred 10% of viewport, max 120px */
+    padding: clamp(5px, 1vw, 10px); /* padding scales with viewport */
+    margin: clamp(2px, 0.5vw, 5px);
+    margin-bottom: 0;
+    cursor: pointer;
+    border-top: 2px solid #504770;
+    transition: margin-top 0.3s, transform 0.3s; /* smoother hover effect */
+    text-align: center;
+    font-size: clamp(0.8rem, 1vw, 1rem); /* optional: scale font too */
+}
+
+.tab:hover {
+    margin-top: -5px;
+    /* Set the desired increased negative margin */
+    background-color: #6d6298;
+    color: white;
+    z-index: 1;
+    /* Ensures that the hovered tab appears above others */
+}
+
+
+.tab.selected {
+
+    background-color: white;
+    color: rgb(8, 8, 8);
+    z-index: 1;
+}
+
+
+.tab-contents {
+    display: flex;
+    flex-direction: column;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+
+
+/* DETAIL TABLES */
+
+.page_content td,
+.page_content th {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+.page_content tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.page_content tr:hover {
+    background-color: #ddd;
+}
+
+.page_content th {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    text-align: left;
+    background-color: #b1b1b1f7;
+    color: rgb(9, 0, 0);
+}
+
+@media screen and (max-width: 640px) {
+    .tabs {
+        flex-direction: column;
+        /* Stack tabs vertically */
+        align-items: center;
+        /* Center-align tabs in the column */
+
+        .tab {
+            width: 100%;
+            /* Take full width on smaller screens */
+        }
+
+        .tab:hover {
+            transition: 10px;
+            /* Set the desired increased negative margin */
+            background-color: #6d6298;
+            color: white;
+            gap: 15px;
+
+        }
+
+    }
+}
+
+/* XS 475 */
+@media (min-width: 475px) {}
+
+/* S 640 */
+@media (min-width: 640px) {}
+
+/* M 768 */
+@media (min-width: 768px) {}
+
+/* L 1024 */
+@media (min-width: 1024px) {}
+
+/* XL 1280 */
+@media (min-width: 1280px) {}
+
+/* 2XL 1536 */
+@media (min-width: 1536px) {}

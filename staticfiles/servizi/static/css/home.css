@@ -1,0 +1,170 @@
+:root{
+        --bg: #f6f6f9;
+        --card-bg:#fff;
+        --purple:#7c70c4;
+        --text:#0b0b0b;
+        --muted:#666;
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            min-height: 150vh;
+            margin: 0;
+            background: var(--bg);
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+
+        .diagram-root{      
+            display:flex;
+            margin-top: -25px; 
+            justify-content:center;
+            height: 100vh;
+            padding:48px}
+
+        .diagram {
+            position: relative;
+            margin-top: 0px;
+            width: 75%;
+            max-width: 95%;
+            min-height: 100vh;
+        }
+
+        #box-adr { grid-column: 3; grid-row: 1; }
+        #box-med-1 { grid-column: 1; grid-row: 1; }
+        #box-med-2 { grid-column: 1; grid-row: 2; }
+        #box-dsa { grid-column: 3; grid-row: 2; }
+        #box-dom { grid-column: 1; grid-row: 3; }
+        #box-arb { grid-column: 2; grid-row: 3; }
+        #box-cons { grid-column: 2; grid-row: 2; }
+        #box-form { grid-column: 3; grid-row: 3; }
+
+        .card {
+            position: absolute;
+            width: 260px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 6px 18px rgba(30,30,60,0.06);
+            text-align: left;
+            background: #ececed; 
+            color: black;
+        }
+
+        .card-icon img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .card-icon-cloud img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+
+ 
+        .card--highlight{
+            background:var(--purple);
+            color:#fff}
+        .card-icon{
+            margin-bottom:0px}
+        .card-title{font-size:24px;margin:6px 0}
+        .card-sub{font-size:14px;color:var(--muted);line-height:1.45;margin:0}
+        .card--highlight .card-sub{color:rgba(255,255,255,0.95)}
+
+
+        /* positions roughly matching the image */
+        #box-adr{
+            right:0;
+            top:0px;
+            width:520px; 
+            height:200px; 
+            border-radius:20px; 
+            background: #7c70c4; 
+            color: white;
+        }
+        
+        #box-med-1{
+            left:0px;
+            top:0px;
+            height: 175px; 
+        }
+
+        #box-med-2{
+            left:0px;
+            top: 210px;
+            height: 175px;
+            width:320px; 
+        }
+
+        
+        #box-cons{
+            left:420px;
+            top:235px; 
+            height: 150px;
+            width: 350px;
+        }
+
+        #box-dsa{
+            right: 0px;
+            top: 235px;
+            height: 150px;
+            width:250px; 
+        }
+
+        #box-dom{
+            left: 0px;
+            top: 430px;
+            height: 150px; 
+            width: 375px;
+        }
+
+        #box-arb{
+            left:420px;
+            top: 430px; 
+            width: 250px;
+            height: 150x;
+        }
+
+
+
+        #box-form{
+            right: 0px;
+            top: 430px; 
+            height: 150px;
+            width: 350px;
+        }
+
+
+        /* mobile: stack naturally */
+        @media (max-width: 720px) {
+        .diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        }
+
+        /* decorative connection lines using pseudo elements */
+        #box-med-1::after,
+        #box-med-2::after{
+            content:"";
+            position:absolute;
+            background:transparent;
+            width:160px;
+            height:2px;
+            right:-150px;
+            top:40px;
+            border-top:2px solid var(--purple);
+            transform:translateX(0);
+        }
+
+
+        #box-med-2::after{top:110px}
